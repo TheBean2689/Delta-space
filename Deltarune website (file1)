@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dark World Archives</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090510;
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: #120820;
+  border-bottom: 1px solid #923cff;
+  box-shadow: 0 0 25px #7626c9;
+}
+
+header h2 {
+  color: #d6a5ff;
+  letter-spacing: 4px;
+  font-size: 17px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 18px;
+}
+
+nav a {
+  color: #d8b5ff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: white;
+  text-shadow: 0 0 12px #c477ff;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background:
+    radial-gradient(ellipse at center, #40166b 0%, #170b2b 45%, #090510 80%);
+}
+
+.fountain {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #c77aff 25%, #7526d9 55%, transparent 75%);
+  box-shadow: 0 0 35px #a74dff, 0 0 90px #7825ce;
+  margin-bottom: 40px;
+  animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.9); opacity: 0.7; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  color: #e5c5ff;
+  text-shadow: 0 0 25px #a044ff;
+  letter-spacing: 5px;
+}
+
+.hero p {
+  margin: 20px 0 35px;
+  color: #c9b4dd;
+  font-size: 17px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 30px;
+  border: 1px solid #bd7aff;
+  color: white;
+  text-decoration: none;
+  background: #341052;
+  box-shadow: 0 0 15px #7626c9;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background: #7626c9;
+  box-shadow: 0 0 30px #bb76ff;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+section h2 {
+  color: #d7a5ff;
+  margin-bottom: 25px;
+  font-size: 30px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  width: 230px;
+  padding: 30px 20px;
+  background: #170d25;
+  border: 1px solid #663399;
+  box-shadow: 0 0 15px #381454;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px #a044ff;
+}
+
+.card h3 {
+  color: #d9b1ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #b8a5c9;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #120820;
+  color: #9876b5;
+  font-size: 13px;
+  border-top: 1px solid #542779;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>✦ THE DARK WORLD ARCHIVES ✦</h2>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#characters">CHARACTERS</a>
+  <a href="#chapters">CHAPTERS</a>
+  <a href="#secrets">SECRETS</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="fountain"></div>
+  <h1>WELCOME TO THE DARK WORLD</h1>
+  <p>Somewhere between light and darkness, a story awaits...</p>
+  <a href="#characters" class="button">ENTER THE ARCHIVES</a>
+</div>
+
+<section id="characters">
+  <h2>✦ THE CHARACTERS ✦</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>KRIS</h3>
+      <p>The human at the center of the prophecy.</p>
+    </div>
+    <div class="card">
+      <h3>SUSIE</h3>
+      <p>A powerful fighter with a big personality.</p>
+    </div>
+    <div class="card">
+      <h3>RALSEI</h3>
+      <p>The prince of the Dark World.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chapters">
+  <h2>✦ THE CHAPTERS ✦</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>CHAPTER 1</h3>
+      <p>The Beginning</p>
+    </div>
+    <div class="card">
+      <h3>CHAPTER 2</h3>
+      <p>A Cyber World Adventure</p>
+    </div>
+    <div class="card">
+      <h3>CHAPTER 3+</h3>
+      <p>More mysteries await...</p>
+    </div>
+  </div>
+</section>
+
+<section id="secrets">
+  <h2>✦ SOMETHING IS HIDING ✦</h2>
+  <p style="color:#c9b4dd;">
+    Not everything in this world is what it seems...
+  </p>
+</section>
+
+<footer>
+  A FAN-MADE DELTARUNE WEBSITE • NOT AFFILIATED WITH TOBY FOX
+</footer>
+
+</body>
+</html>
