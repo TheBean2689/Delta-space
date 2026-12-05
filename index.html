@@ -102,10 +102,64 @@ h1{line-height:1.45}
 
 
 
+
+/* Wandering Titan sprites */
+.titan-roamer{position:fixed;z-index:4;width:clamp(76px,10vw,132px);height:auto;max-height:170px;object-fit:contain;image-rendering:pixelated;pointer-events:none;user-select:none;filter:drop-shadow(0 0 7px #9b7cff);will-change:transform}
 </style>
 </head>
 <body>
 <audio id="siteMusic" src="68-GUARDIAN-DELTARUNE-Chapter-34-Soundtrack-Toby-Fox-2160.mp4" autoplay preload="auto" loop></audio>
+
+<script>
+(() => {
+  const sprite = 'PC%20_%20Computer%20-%20Deltarune%20-%20The%20Titan%20%26%20Spawn%20-%20Titan%20Spawn%20Idle.gif';
+  const titans = [];
+  const maxTitans = 3;
+  function spawnTitan() {
+    if (titans.length >= maxTitans) return;
+    const img = document.createElement('img');
+    img.className = 'titan-roamer';
+    img.src = sprite;
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(img);
+    const w = Math.min(132, Math.max(76, innerWidth * .10));
+    const h = Math.min(170, w * 1.25);
+    const fromLeft = Math.random() < .5;
+    titans.push({
+      el: img,
+      x: fromLeft ? -w : innerWidth + w,
+      y: 90 + Math.random() * Math.max(30, innerHeight - h - 120),
+      vx: (fromLeft ? 1 : -1) * (22 + Math.random() * 25),
+      vy: (Math.random() - .5) * 14,
+      w, h,
+      wobble: Math.random() * Math.PI * 2
+    });
+  }
+  let previous = 0;
+  function roam(now) {
+    const dt = Math.min((now - (previous || now)) / 1000, .04);
+    previous = now;
+    const maxY = Math.max(70, innerHeight - 180);
+    for (const t of titans) {
+      t.x += t.vx * dt;
+      t.y += t.vy * dt;
+      t.wobble += dt * 2;
+      if (t.y < 65 || t.y > maxY) t.vy *= -1;
+      if (t.x > innerWidth - t.w - 8) t.vx = -Math.abs(t.vx);
+      if (t.x < 8) t.vx = Math.abs(t.vx);
+      t.el.style.left = t.x + 'px';
+      t.el.style.top = (t.y + Math.sin(t.wobble) * 3) + 'px';
+      t.el.style.transform = t.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+    }
+    requestAnimationFrame(roam);
+  }
+  spawnTitan();
+  setInterval(spawnTitan, 8500);
+  requestAnimationFrame(roam);
+})();
+</script>
+
 <script>
 (() => {
   const audio = document.getElementById('siteMusic');
