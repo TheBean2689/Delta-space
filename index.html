@@ -101,9 +101,9 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
 
   <section class="darkband" id="game">
     <h2 class="section-title">✦ SOUL SURVIVOR ✦</h2>
-    <p class="sub">Dodge the incoming magic. Keep your SOUL safe for 30 seconds!</p>
+    <p class="sub">Face the Roaring Knight. Survive 45 seconds of spear rain, explosive SOUL bombs, cross-slashes, and spiraling magic!</p>
     <div class="game-wrap">
-      <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 30</span><span id="score">DODGES: 0</span></div>
+      <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 45</span><span id="score">DODGES: 0</span></div>
       <canvas id="arena" width="640" height="390" aria-label="SOUL dodging game"></canvas>
       <p class="game-help">Move with ← → ↑ ↓ or W A S D. On a touchscreen, drag your finger inside the game.</p>
       <button class="btn" id="startBtn">START / RESTART</button>
@@ -117,27 +117,66 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
 (() => {
  const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
  const hpEl=document.getElementById('hp'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),msg=document.getElementById('message'),btn=document.getElementById('startBtn');
- const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:9,speed:4.2};
- let bullets=[],hp=3,time=30,dodges=0,running=false,last=0,spawn=0,raf=0,invuln=0;
+ const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:8,speed:4.0};
+ let bullets=[],effects=[],hp=3,time=45,dodges=0,running=false,last=0,pattern=0,patternTimer=0,phase=1,attackName='THE KNIGHT APPROACHES',shake=0,raf=0,invuln=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
- function reset(){cancelAnimationFrame(raf);bullets=[];hp=3;time=30;dodges=0;spawn=0;invuln=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='DODGE!';hud();raf=requestAnimationFrame(loop)}
- function end(win){running=false;msg.textContent=win?'YOU SURVIVED! ✦ The SOUL is safe!':'GAME OVER — Try again!';}
- function hit(){if(invuln>0)return;hp--;invuln=0.9;hud();if(hp<=0)end(false)}
- function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#10091a';ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle='#28143c';ctx.lineWidth=1;for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-  ctx.strokeStyle='#70429a';ctx.strokeRect(8,8,W-16,H-16);
-  bullets.forEach(b=>{ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.PI/4);ctx.fillStyle='#c084fc';ctx.shadowColor='#c084fc';ctx.shadowBlur=13;ctx.fillRect(-b.r,-b.r,b.r*2,b.r*2);ctx.restore()});
-  if(hp>0){ctx.save();ctx.globalAlpha=invuln>0&&Math.floor(invuln*12)%2===0?.35:1;ctx.fillStyle='#ff334f';ctx.shadowColor='#ff1744';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(player.x,player.y-10);ctx.lineTo(player.x+9,player.y);ctx.lineTo(player.x,player.y+10);ctx.lineTo(player.x-9,player.y);ctx.closePath();ctx.fill();ctx.restore()}
+ function reset(){cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
+ function end(win){running=false;msg.textContent=win?'YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!':'YOUR SOUL WAS SHATTERED — TRY AGAIN!'}
+ function burst(x,y,count=10,speed=100,colour='#ff8b45'){for(let i=0;i<count;i++){let a=Math.PI*2*i/count;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.55,max:.55,c:colour})}}
+ function hit(){if(invuln>0||!running)return;hp--;invuln=1.05;shake=9;burst(player.x,player.y,12,120,'#ff334f');hud();if(hp<=0)end(false)}
+ function addBullet(x,y,vx,vy,r=7,kind='orb'){bullets.push({x,y,vx,vy,r,kind,explode:false})}
+ function radial(x,y,n,speed,offset=0){for(let i=0;i<n;i++){let a=offset+Math.PI*2*i/n;addBullet(x,y,Math.cos(a)*speed,Math.sin(a)*speed,6,'orb')}}
+ function spawnPattern(dt){
+  patternTimer-=dt;if(patternTimer>0)return;
+  pattern=(pattern+1)%6;patternTimer=pattern===4?1.3:1.0;
+  const cx=W/2,cy=78;if(time<23)phase=2;
+  if(pattern===0){attackName='KNIGHTFALL: SPEAR RAIN';for(let i=0;i<10;i++)addBullet(30+i*64,-12,0,180+phase*35,7,'spear')}
+  if(pattern===1){attackName='RED MOON: EXPLOSION RING';radial(cx,cy,16,125+phase*25,Math.random());effects.push({x:cx,y:cy,life:.45,max:.45,c:'#ff5c4d',ring:true})}
+  if(pattern===2){attackName='CROSS SLASH';for(let i=0;i<7;i++){addBullet(-12,55+i*42,205+phase*30,0,10,'slash');addBullet(W+12,55+i*42,-205-phase*30,0,10,'slash')}}
+  if(pattern===3){attackName='THE KNIGHT’S ROARING BLAST';for(let i=0;i<6;i++){let x=55+i*106;addBullet(x,-10,(cx-x)*.24,180+phase*25,9,'flame')}radial(cx,cy,12,105,Math.PI/12)}
+  if(pattern===4){attackName='SHATTERING SOUL BOMBS';for(let i=0;i<5;i++){let x=55+i*132;addBullet(x,45,0,78,11,'bomb')}}
+  if(pattern===5){attackName='SPIRAL OF DARKNESS';radial(cx,cy,20,155+phase*25,performance.now()/650)}
  }
- function loop(ts){if(!running)return;if(!last)last=ts;let dt=Math.min((ts-last)/1000,.04);last=ts;time-=dt;invuln=Math.max(0,invuln-dt);
-  let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let len=Math.hypot(dx,dy)||1;player.x=Math.max(22,Math.min(W-22,player.x+dx/len*player.speed*60*dt));player.y=Math.max(22,Math.min(H-22,player.y+dy/len*player.speed*60*dt));
-  spawn-=dt;if(spawn<=0){let x=30+Math.random()*(W-60);bullets.push({x,y:-12,r:7,v:125+Math.random()*90,drift:(Math.random()-.5)*35});spawn=.32+Math.random()*.28}
-  bullets.forEach(b=>{b.y+=b.v*dt;b.x+=b.drift*dt;if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+8){b.y=H+50;hit()}});let before=bullets.length;bullets=bullets.filter(b=>b.y<H+20);dodges+=before-bullets.length;
+ function drawSoul(x,y){
+  // Pixel heart inspired by the game's SOUL; drawn locally, no external image needed.
+  const pixels=['01100110','11111111','11111111','11111111','01111110','00111100','00011000'];
+  ctx.save();ctx.translate(x-12,y-11);ctx.fillStyle='#ff1f43';ctx.shadowColor='#ff1744';ctx.shadowBlur=17;
+  pixels.forEach((row,yy)=>[...row].forEach((v,xx)=>{if(v==='1')ctx.fillRect(xx*3,yy*3,3,3)}));
+  ctx.fillStyle='#ff9aaa';ctx.fillRect(7,4,3,3);ctx.fillRect(10,4,3,3);ctx.restore();
+ }
+ function drawKnight(){
+  ctx.save();ctx.translate(W/2,60);ctx.fillStyle='#090611';ctx.shadowColor='#a855f7';ctx.shadowBlur=16;
+  ctx.beginPath();ctx.moveTo(-23,25);ctx.lineTo(-18,-8);ctx.lineTo(-31,-33);ctx.lineTo(-8,-22);ctx.lineTo(0,-48);ctx.lineTo(9,-22);ctx.lineTo(31,-34);ctx.lineTo(18,-7);ctx.lineTo(23,25);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#ff334f';ctx.fillRect(-11,-4,7,3);ctx.fillRect(5,-4,7,3);
+  ctx.strokeStyle='#a855f7';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(28,-5);ctx.lineTo(45,42);ctx.stroke();ctx.restore();
+ }
+ function draw(){
+  ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  ctx.fillStyle='#10091a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#28143c';ctx.lineWidth=1;
+  for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.strokeStyle='#70429a';ctx.strokeRect(8,8,W-16,H-16);drawKnight();
+  bullets.forEach(b=>{ctx.save();ctx.translate(b.x,b.y);if(b.kind==='slash'){ctx.rotate(Math.atan2(b.vy,b.vx));ctx.fillStyle='#f3e8ff';ctx.shadowColor='#c084fc';ctx.shadowBlur=14;ctx.fillRect(-14,-3,28,6)}else if(b.kind==='spear'){ctx.rotate(Math.atan2(b.vy,b.vx)+Math.PI/2);ctx.fillStyle='#d9c2ff';ctx.shadowColor='#a855f7';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(5,8);ctx.lineTo(0,5);ctx.lineTo(-5,8);ctx.closePath();ctx.fill()}else{ctx.fillStyle=b.kind==='bomb'?'#ff784f':b.kind==='flame'?'#ffb34f':'#c084fc';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fill()}ctx.restore()});
+  effects.forEach(e=>{ctx.save();ctx.globalAlpha=Math.max(0,e.life/e.max);ctx.strokeStyle=e.c;ctx.shadowColor=e.c;ctx.shadowBlur=15;ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.ring?((1-e.life/e.max)*85+8):4,0,Math.PI*2);ctx.stroke();if(!e.ring){ctx.fillStyle=e.c;ctx.fillRect(e.x-2,e.y-2,4,4)}ctx.restore()});
+  if(hp>0){ctx.globalAlpha=invuln>0&&Math.floor(invuln*13)%2===0?.35:1;drawSoul(player.x,player.y)}
+  ctx.restore();ctx.fillStyle='#e6c5ff';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(attackName,W/2,H-14);
+ }
+ function loop(ts){
+  if(!running)return;if(!last)last=ts;let dt=Math.min((ts-last)/1000,.04);last=ts;time-=dt;invuln=Math.max(0,invuln-dt);shake=Math.max(0,shake-dt*22);
+  let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0),len=Math.hypot(dx,dy)||1;
+  player.x=clamp(player.x+dx/len*player.speed*60*dt,22,W-22);player.y=clamp(player.y+dy/len*player.speed*60*dt,22,H-22);
+  spawnPattern(dt);
+  bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;
+   if(b.kind==='bomb'&&b.y>95&&!b.explode){b.explode=true;burst(b.x,b.y,18,125,'#ff784f');radial(b.x,b.y,18,135,0);b.y=H+100}
+   if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+9){b.y=H+100;hit()}
+  });
+  let old=bullets.length;bullets=bullets.filter(b=>b.y>-35&&b.y<H+35&&b.x>-35&&b.x<W+35);dodges+=Math.max(0,old-bullets.length);
+  effects.forEach(e=>{e.life-=dt;if(!e.ring){e.x+=e.vx*dt;e.y+=e.vy*dt}});effects=effects.filter(e=>e.life>0);
   if(time<=0){time=0;hud();draw();end(true);return}hud();draw();raf=requestAnimationFrame(loop)
  }
- window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});
- window.addEventListener('keyup',e=>keys[e.key]=false);
- let dragging=false;function movePointer(e){if(!dragging||!running)return;const r=canvas.getBoundingClientRect();player.x=(e.clientX-r.left)*W/r.width;player.y=(e.clientY-r.top)*H/r.height;player.x=Math.max(20,Math.min(W-20,player.x));player.y=Math.max(20,Math.min(H-20,player.y))}
+ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key.toLowerCase()]=true;keys[e.key]=true});
+ window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;keys[e.key]=false});
+ let dragging=false;function movePointer(e){if(!dragging||!running)return;const r=canvas.getBoundingClientRect();player.x=clamp((e.clientX-r.left)*W/r.width,20,W-20);player.y=clamp((e.clientY-r.top)*H/r.height,20,H-20)}
  canvas.addEventListener('pointerdown',e=>{dragging=true;canvas.setPointerCapture(e.pointerId);movePointer(e)});canvas.addEventListener('pointermove',movePointer);canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
  btn.addEventListener('click',reset);draw();hud();
 })();
