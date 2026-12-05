@@ -13,6 +13,7 @@ a{color:var(--lav);text-decoration:none}
 header{position:sticky;top:0;z-index:5;background:#090611eF;border-bottom:1px solid #693c8e;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .brand-top{padding:24px 16px 12px;text-align:center;background:#000b}.brand-top img{display:block;width:min(600px,92vw);height:auto;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 0 12px #7c3aed66)}\n.logo{font:bold 19px Georgia;letter-spacing:3px;color:#e6c5ff;text-shadow:0 0 12px #a855f7}
 nav{display:flex;gap:18px;flex-wrap:wrap;font: bold 13px Arial,sans-serif}
+#musicBtn{cursor:pointer;border:2px solid #fff;background:#000;color:#ffff00;padding:9px 12px;font:11px "Courier New",monospace;letter-spacing:0}
 nav a:hover{color:white;text-shadow:0 0 10px #c084fc}
 .hero{min-height:430px;background:linear-gradient(#08041055,#08041066);display:grid;place-items:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:#8b35d8;filter:blur(100px);opacity:.32}
@@ -115,6 +116,7 @@ h1{line-height:1.45}
     <a href="#steam">STEAM</a>
     <a href="#game">PLAY</a>
   </nav>
+  <button id="musicBtn" type="button" aria-pressed="false">♫ MUSIC: OFF</button>
 </header>
 
 <main>
@@ -184,6 +186,49 @@ h1{line-height:1.45}
   </section>
 </main>
 <footer>FAN-MADE PROJECT • DELTARUNE IS THE PROPERTY OF ITS RESPECTIVE CREATOR • NOT AN OFFICIAL WEBSITE</footer>
+
+<script>
+/* Original Dark World-style chiptune ambience. It starts after the visitor presses the music button. */
+(() => {
+  const button = document.getElementById('musicBtn');
+  if (!button) return;
+  let audio = null, master = null, timer = null, step = 0;
+  const melody = [392,0,523.25,659.25,0,587.33,523.25,0,440,0,523.25,587.33,0,392,349.23,0];
+  const bass = [98,98,130.81,130.81,87.31,87.31,110,110];
+  function tone(freq, start, length, type, volume) {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+    osc.connect(gain); gain.connect(master);
+    osc.start(start); osc.stop(start + length + 0.04);
+  }
+  function tick() {
+    if (!audio || audio.state !== 'running') return;
+    const now = audio.currentTime + 0.025, note = melody[step % melody.length];
+    if (note) tone(note, now, 0.48, 'triangle', 0.055);
+    if (step % 2 === 0) tone(bass[(step/2) % bass.length], now, 1.05, 'sine', 0.075);
+    if (step % 8 === 0) [196,246.94,293.66].forEach(n => tone(n, now, 3.7, 'sine', 0.012));
+    step++;
+  }
+  async function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    if (audio) { const old = audio; audio = null; await old.close(); }
+    button.textContent = '♫ MUSIC: OFF'; button.setAttribute('aria-pressed','false');
+  }
+  async function start() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { button.textContent = '♫ AUDIO NOT SUPPORTED'; return; }
+    audio = new AudioCtx(); await audio.resume();
+    master = audio.createGain(); master.gain.value = 0.55; master.connect(audio.destination);
+    step = 0; tick(); timer = setInterval(tick, 620);
+    button.textContent = '♫ MUSIC: ON'; button.setAttribute('aria-pressed','true');
+  }
+  button.addEventListener('click', () => { if (audio) stop(); else start().catch(() => { button.textContent = '♫ TAP TO PLAY'; }); });
+})();
+</script>
 
 <script>
 (() => {
