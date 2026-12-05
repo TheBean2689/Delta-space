@@ -42,6 +42,8 @@ canvas{display:block;width:100%;height:auto;background:#10091a;border:1px solid 
   .pippin-scene{display:none;position:relative;height:190px;margin-top:10px;overflow:hidden;background:#050505;border:2px solid #fff;cursor:default}
   .pippin-scene.show{display:block}
   .pippin-box{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:72px;height:62px;border:4px solid #fff;background:#171717;box-shadow:inset 0 0 0 4px #555;cursor:pointer;color:#fff;font:10px "Courier New",monospace;z-index:2}
+  .pippin-scene.show .pippin-box{animation:boxKick 2.3s ease-out forwards}
+  @keyframes boxKick{0%,25%{transform:translateX(-50%) rotate(0)}32%{transform:translateX(calc(-50% + 12px)) rotate(9deg)}40%{transform:translateX(calc(-50% - 5px)) rotate(-5deg)}50%,100%{transform:translateX(-50%) rotate(0)}}
   .pippin-box:before{content:"";position:absolute;left:0;right:0;top:20px;border-top:4px solid #fff}
   .pippin-box:after{content:"";position:absolute;top:0;bottom:0;left:32px;border-left:4px solid #fff}
   .pippin-box span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#171717;padding:2px}
