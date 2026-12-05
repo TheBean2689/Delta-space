@@ -136,11 +136,11 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
 
   <section class="darkband" id="game">
     <h2 class="section-title">★ SOUL SURVIVOR ★</h2>
-    <p class="sub">Face the Roaring Knight. Survive 45 seconds of spear rain, explosive SOUL bombs, cross-slashes, and spiraling magic!</p>
+    <p class="sub">ERAM HAS APPEARED! Dodge the attacks and survive for 45 seconds.</p>
     <div class="game-wrap">
       <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 45</span><span id="score">DODGES: 0</span></div>
       <canvas id="arena" width="640" height="390" aria-label="SOUL dodging game"></canvas>
-      <p class="game-help">Move with ← → ↑ ↓ or W A S D. On a touchscreen, drag your finger inside the game.</p>
+      <p class="game-help">Move with ← → ↑ ↓ or W A S D. On phones/tablets, drag your SOUL with your finger. Survive the attack patterns!</p>
       <button class="btn" id="startBtn">START / RESTART</button>
       <p class="game-help" id="message">Press START when you're ready.</p>
     </div>
@@ -152,7 +152,10 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
 (() => {
  const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
  const hpEl=document.getElementById('hp'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),msg=document.getElementById('message'),btn=document.getElementById('startBtn');
- const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:8,speed:4.0};
+ const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:8,speed:4.6};
+ const bossImage=new Image();bossImage.src='Eram.png';
+ let bossCanvas=null;
+ bossImage.onload=()=>{const t=document.createElement('canvas');t.width=bossImage.naturalWidth;t.height=bossImage.naturalHeight;const c=t.getContext('2d');c.drawImage(bossImage,0,0);const im=c.getImageData(0,0,t.width,t.height);for(let i=0;i<im.data.length;i+=4){if(im.data[i]>245&&im.data[i+1]>245&&im.data[i+2]>245)im.data[i+3]=0;}c.putImageData(im,0,0);bossCanvas=t;};
  let bullets=[],effects=[],hp=3,time=45,dodges=0,running=false,last=0,pattern=0,patternTimer=0,phase=1,attackName='THE KNIGHT APPROACHES',shake=0,raf=0,invuln=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
@@ -174,17 +177,15 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
   if(pattern===5){attackName='SPIRAL OF DARKNESS';radial(cx,cy,20,155+phase*25,performance.now()/650)}
  }
  function drawSoul(x,y){
-  // Pixel heart inspired by the game's SOUL; drawn locally, no external image needed.
-  const pixels=['01100110','11111111','11111111','11111111','01111110','00111100','00011000'];
-  ctx.save();ctx.translate(x-12,y-11);ctx.fillStyle='#ff1f43';ctx.shadowColor='#ff1744';ctx.shadowBlur=17;
+  // Crisp pixel-art red SOUL.
+  const pixels=['001100001100','011110011110','111111111111','111111111111','111111111111','011111111110','001111111100','000111111000','000011110000','000001100000'];
+  ctx.save();ctx.translate(x-18,y-15);ctx.fillStyle='#ff1838';ctx.shadowColor='#ff1744';ctx.shadowBlur=10;
   pixels.forEach((row,yy)=>[...row].forEach((v,xx)=>{if(v==='1')ctx.fillRect(xx*3,yy*3,3,3)}));
-  ctx.fillStyle='#ff9aaa';ctx.fillRect(7,4,3,3);ctx.fillRect(10,4,3,3);ctx.restore();
+  ctx.restore();
  }
  function drawKnight(){
-  ctx.save();ctx.translate(W/2,60);ctx.fillStyle='#090611';ctx.shadowColor='#a855f7';ctx.shadowBlur=16;
-  ctx.beginPath();ctx.moveTo(-23,25);ctx.lineTo(-18,-8);ctx.lineTo(-31,-33);ctx.lineTo(-8,-22);ctx.lineTo(0,-48);ctx.lineTo(9,-22);ctx.lineTo(31,-34);ctx.lineTo(18,-7);ctx.lineTo(23,25);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#ff334f';ctx.fillRect(-11,-4,7,3);ctx.fillRect(5,-4,7,3);
-  ctx.strokeStyle='#a855f7';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(28,-5);ctx.lineTo(45,42);ctx.stroke();ctx.restore();
+  if(bossCanvas){ctx.save();ctx.imageSmoothingEnabled=false;ctx.shadowColor='#ff6a24';ctx.shadowBlur=12;ctx.drawImage(bossCanvas,W/2-48,18,96,96);ctx.restore();}
+  else {ctx.save();ctx.translate(W/2,60);ctx.fillStyle='#090611';ctx.beginPath();ctx.moveTo(-23,25);ctx.lineTo(-18,-8);ctx.lineTo(-31,-33);ctx.lineTo(-8,-22);ctx.lineTo(0,-48);ctx.lineTo(9,-22);ctx.lineTo(31,-34);ctx.lineTo(18,-7);ctx.lineTo(23,25);ctx.closePath();ctx.fill();ctx.restore();}
  }
  function draw(){
   ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
@@ -202,8 +203,8 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
   player.x=clamp(player.x+dx/len*player.speed*60*dt,22,W-22);player.y=clamp(player.y+dy/len*player.speed*60*dt,22,H-22);
   spawnPattern(dt);
   bullets.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;
-   if(b.kind==='bomb'&&b.y>95&&!b.explode){b.explode=true;burst(b.x,b.y,18,125,'#ff784f');radial(b.x,b.y,18,135,0);b.y=H+100}
-   if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+9){b.y=H+100;hit()}
+   if(b.kind==='bomb'&&b.y>95&&!b.explode){b.explode=true;burst(b.x,b.y,18,125,'#ff784f');radial(b.x,b.y,16,145,Math.PI/16);b.y=H+100}
+   if(b.y<H+40&&b.x>-30&&b.x<W+30&&Math.hypot(b.x-player.x,b.y-player.y)<b.r+7){b.y=H+100;hit()}
   });
   let old=bullets.length;bullets=bullets.filter(b=>b.y>-35&&b.y<H+35&&b.x>-35&&b.x<W+35);dodges+=Math.max(0,old-bullets.length);
   effects.forEach(e=>{e.life-=dt;if(!e.ring){e.x+=e.vx*dt;e.y+=e.vy*dt}});effects=effects.filter(e=>e.life>0);
