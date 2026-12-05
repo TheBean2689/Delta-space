@@ -108,7 +108,7 @@ h1{line-height:1.45}
 </head>
 <body>
 <button id="musicBtn" type="button">▶ PLAY MUSIC</button>
-<audio id="siteMusic" src="guardian.mp4" preload="none" loop></audio>
+<audio id="siteMusic" src="68-GUARDIAN-DELTARUNE-Chapter-34-Soundtrack-Toby-Fox-2160.mp4" preload="none" loop></audio>
 <header>
   <div class="logo">★ DELTARUNE ★</div>
   <nav>
@@ -184,10 +184,11 @@ h1{line-height:1.45}
 (() => {
   const button = document.getElementById('musicBtn');
   const audio = document.getElementById('siteMusic');
+  audio.addEventListener('error', () => { button.textContent = 'MUSIC FILE ERROR'; });
   button.addEventListener('click', async () => {
     if (audio.paused) {
       try { await audio.play(); button.textContent = 'Ⅱ PAUSE MUSIC'; }
-      catch (e) { button.textContent = 'ADD guardian.mp4'; }
+      catch (e) { button.textContent = '▶ TRY AGAIN'; console.error('Music playback failed:', e); }
     } else { audio.pause(); button.textContent = '▶ PLAY MUSIC'; }
   });
 })();
