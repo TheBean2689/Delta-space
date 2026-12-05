@@ -8,13 +8,13 @@
 :root{--bg:#090611;--panel:#171024;--purple:#a855f7;--lav:#e4c9ff;--text:#f5edff;--muted:#c4b4d8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#291341 0,#10091b 42%,var(--bg) 80%);color:var(--text);font-family:Georgia,serif}
+body{margin:0;background:#05030a;color:var(--text);font-family:Georgia,serif;position:relative}body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#05030a88,#090611d9),url("assets/deltarune-bg.png") center center/cover no-repeat;opacity:1}body:after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 10%,#05030a88 100%);pointer-events:none}
 a{color:var(--lav);text-decoration:none}
 header{position:sticky;top:0;z-index:5;background:#090611eF;border-bottom:1px solid #693c8e;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font:bold 19px Georgia;letter-spacing:3px;color:#e6c5ff;text-shadow:0 0 12px #a855f7}
+.brand-top{padding:24px 16px 12px;text-align:center;background:#000b}.brand-top img{display:block;width:min(600px,92vw);height:auto;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 0 12px #7c3aed66)}\n.logo{font:bold 19px Georgia;letter-spacing:3px;color:#e6c5ff;text-shadow:0 0 12px #a855f7}
 nav{display:flex;gap:18px;flex-wrap:wrap;font: bold 13px Arial,sans-serif}
 nav a:hover{color:white;text-shadow:0 0 10px #c084fc}
-.hero{min-height:430px;display:grid;place-items:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
+.hero{min-height:430px;background:linear-gradient(#08041055,#08041066);display:grid;place-items:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:#8b35d8;filter:blur(100px);opacity:.32}
 .hero-inner{position:relative;max-width:760px}
 .eyebrow{color:#d7a5ff;letter-spacing:5px;font:12px Arial,sans-serif}
