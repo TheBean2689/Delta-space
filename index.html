@@ -79,7 +79,6 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
 @media(max-width:600px){.brand-top{padding:18px 8px}header{border-bottom-width:2px}.hero{min-height:340px}}
 
 
-.music-panel{max-width:700px;margin:28px auto 0;padding:16px;background:#050505;border:3px solid #fff;box-shadow:5px 5px 0 #000;text-align:center}
 .music-panel h2{margin:0 0 8px;color:#ffff00;font-size:17px}
 .music-panel p{font-size:11px;color:#ddd;line-height:1.7}
 .music-panel iframe{display:block;width:100%;height:110px;border:0;margin-top:12px}
@@ -103,24 +102,21 @@ h1{line-height:1.45}
 #message{font-size:11px;line-height:1.8}
 
 
-.steam-embed{max-width:646px;margin:24px auto;padding:12px;background:#050505;border:3px solid #fff;box-shadow:5px 5px 0 #000}
-.steam-embed iframe{display:block;width:100%;height:190px;border:0}
-.steam-fallback{text-align:center;font-family:var(--game-font);font-size:11px;margin-top:18px}
-.steam-fallback a{color:#ffff00;text-decoration:underline}
-@media(max-width:680px){.steam-embed iframe{height:210px}}
+
+#musicBtn{position:fixed;top:12px;right:12px;z-index:30;border:2px solid #fff;background:#000;color:#ffff00;padding:10px 13px;font:11px "Courier New",monospace;cursor:pointer;box-shadow:3px 3px 0 #555}
 </style>
 </head>
 <body>
+<button id="musicBtn" type="button">▶ PLAY MUSIC</button>
+<audio id="siteMusic" src="guardian.mp4" preload="none" loop></audio>
 <header>
   <div class="logo">★ DELTARUNE ★</div>
   <nav>
     <a href="#characters">CHARACTERS</a>
     <a href="#chapters">CHAPTERS</a>
     <a href="#gallery">GALLERY</a>
-    <a href="#steam">STEAM</a>
     <a href="#game">PLAY</a>
   </nav>
-  <a class="btn" href="#music" style="margin:0">♫ GUARDIAN OST</a>
 </header>
 
 <main>
@@ -130,14 +126,6 @@ h1{line-height:1.45}
       <h1>WELCOME TO THE<br>DARK WORLD</h1>
       <p>A little corner for the heroes, strange places, secrets, and battles of DELTARUNE.</p>
       <a class="btn" href="#game">ENTER THE BATTLE</a>
-    </div>
-  </section>
-
-  <section class="darkband" id="music">
-    <div class="music-panel">
-      <h2>♫ NOW PLAYING: GUARDIAN ♫</h2>
-      <p>DELTARUNE Chapters 3+4 soundtrack • Press play to start the music</p>
-      <iframe src="https://www.audiomack.com/embed/song/cartoonmadness2230/68-guardian-deltarune-chapter-34-soundtrack-toby-fox" title="GUARDIAN soundtrack audio player" loading="lazy" scrolling="no" allow="autoplay" frameborder="0"></iframe>
     </div>
   </section>
 
@@ -176,15 +164,6 @@ h1{line-height:1.45}
   </section>
 
 
-  <section class="darkband" id="steam">
-    <h2 class="section-title">★ DELTARUNE ON STEAM ★</h2>
-    <p class="sub">Visit the official Steam store page for DELTARUNE.</p>
-    <div class="steam-embed">
-      <iframe src="https://store.steampowered.com/widget/1671210/" title="DELTARUNE Steam Store widget" loading="lazy" frameborder="0"></iframe>
-    </div>
-    <p class="steam-fallback"><a href="https://store.steampowered.com/app/1671210/DELTARUNE/" target="_blank" rel="noopener noreferrer">OPEN DELTARUNE ON STEAM ↗</a></p>
-  </section>
-
   <section class="darkband" id="game">
     <h2 class="section-title">★ SOUL SURVIVOR ★</h2>
     <p class="sub">ERAM HAS APPEARED! Dodge the attacks and survive for 45 seconds.</p>
@@ -200,6 +179,19 @@ h1{line-height:1.45}
 <footer>FAN-MADE PROJECT • DELTARUNE IS THE PROPERTY OF ITS RESPECTIVE CREATOR • NOT AN OFFICIAL WEBSITE</footer>
 
 
+
+<script>
+(() => {
+  const button = document.getElementById('musicBtn');
+  const audio = document.getElementById('siteMusic');
+  button.addEventListener('click', async () => {
+    if (audio.paused) {
+      try { await audio.play(); button.textContent = 'Ⅱ PAUSE MUSIC'; }
+      catch (e) { button.textContent = 'ADD guardian.mp4'; }
+    } else { audio.pause(); button.textContent = '▶ PLAY MUSIC'; }
+  });
+})();
+</script>
 
 <script>
 (() => {
