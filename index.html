@@ -105,6 +105,15 @@ h1{line-height:1.45}
 
 /* Wandering Titan sprites */
 .titan-roamer{position:fixed;z-index:4;width:clamp(76px,10vw,132px);height:auto;max-height:170px;object-fit:contain;image-rendering:pixelated;pointer-events:none;user-select:none;filter:drop-shadow(0 0 7px #9b7cff);will-change:transform}
+/* Titan death scene */
+.game-wrap{position:relative;overflow:hidden;transform-origin:center bottom}
+.game-wrap.titan-shaking{animation:titanShake .12s linear 7}
+.titan-crash{position:absolute;z-index:20;width:min(48%,260px);height:auto;left:50%;top:-260px;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 18px #a98cff);animation:titanDrop 1.15s cubic-bezier(.2,.8,.25,1) forwards}
+.game-wrap.titan-destroyed{animation:boxCollapse .75s 1.1s ease-in forwards;min-height:130px}
+.game-wrap.titan-destroyed canvas,.game-wrap.titan-destroyed .game-top,.game-wrap.titan-destroyed .game-help,.game-wrap.titan-destroyed #startBtn{transition:opacity .35s;opacity:0}
+@keyframes titanDrop{0%{top:-260px;transform:translateX(-50%) scale(.7)}65%{top:18px;transform:translateX(-50%) scale(1.12)}82%{top:-5px;transform:translateX(-50%) scale(1.04)}100%{top:8px;transform:translateX(-50%) scale(1)}}
+@keyframes titanShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-8px,3px)}50%{transform:translate(8px,-2px)}75%{transform:translate(-5px,2px)}}
+@keyframes boxCollapse{0%{transform:scaleY(1);filter:brightness(1)}35%{transform:scaleY(.9) rotate(-2deg);filter:brightness(2)}100%{transform:scaleY(.04) rotate(3deg);opacity:.15;filter:brightness(.2)}}
 </style>
 </head>
 <body>
@@ -259,8 +268,8 @@ h1{line-height:1.45}
  let bullets=[],effects=[],hp=3,time=45,dodges=0,running=false,last=0,pattern=0,patternTimer=0,phase=1,attackName='THE KNIGHT APPROACHES',shake=0,raf=0,invuln=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
- function reset(){cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
- function end(win){running=false;msg.textContent=win?'YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!':'YOUR SOUL WAS SHATTERED — TRY AGAIN!'}
+ function reset(){const wrap=document.querySelector('.game-wrap');wrap.classList.remove('titan-shaking','titan-destroyed');const oldTitan=wrap.querySelector('.titan-crash');if(oldTitan)oldTitan.remove();cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
+ function end(win){running=false;if(win){msg.textContent='YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!';return;}msg.textContent='THE TITAN HAS FOUND YOU...';const wrap=document.querySelector('.game-wrap');wrap.classList.add('titan-shaking');const titan=document.createElement('img');titan.className='titan-crash';titan.src='PC%20_%20Computer%20-%20Deltarune%20-%20The%20Titan%20%26%20Spawn%20-%20Titan%20Spawn%20Idle.gif';titan.alt='The Titan';wrap.appendChild(titan);titan.addEventListener('animationend',()=>{wrap.classList.remove('titan-shaking');wrap.classList.add('titan-destroyed');msg.textContent='THE TITAN DESTROYED THE BATTLE BOX! Press START / RESTART to rebuild it.';});}
  function burst(x,y,count=10,speed=100,colour='#ff8b45'){for(let i=0;i<count;i++){let a=Math.PI*2*i/count;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.55,max:.55,c:colour})}}
  function hit(){if(invuln>0||!running)return;hp--;invuln=1.05;shake=9;burst(player.x,player.y,12,120,'#ff334f');hud();if(hp<=0)end(false)}
  function addBullet(x,y,vx,vy,r=7,kind='orb'){bullets.push({x,y,vx,vy,r,kind,explode:false})}
