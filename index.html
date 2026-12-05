@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE DARK WORLD | DELTARUNE FAN SITE</title>
+<title>DELTARUNE — THE DARK WORLD</title>
 <style>
 :root{--bg:#090611;--panel:#171024;--purple:#a855f7;--lav:#e4c9ff;--text:#f5edff;--muted:#c4b4d8}
 *{box-sizing:border-box}
@@ -42,11 +42,46 @@ canvas{display:block;width:100%;height:auto;background:#10091a;border:1px solid 
 #startBtn{display:block;margin:14px auto 0;cursor:pointer}
 footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px solid #39234d;color:#9684aa;font:12px Arial,sans-serif}
 @media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:12px}.hero{min-height:360px}section{padding:42px 18px}}
+
+/* DELTARUNE-inspired retro RPG makeover */
+:root{--bg:#000;--panel:#050505;--purple:#fff;--lav:#fff;--text:#fff;--muted:#d5d5d5}
+body{background:#000;color:#fff;font-family:"Courier New",monospace;letter-spacing:.2px}
+body:before{background:linear-gradient(#0009,#000b),url("deltarunebg.gif") center center/cover no-repeat}
+body:after{background:linear-gradient(90deg,#0008,transparent 18%,transparent 82%,#0008)}
+.brand-top{background:#000;padding:25px 12px 18px;border-bottom:4px solid #fff}
+.brand-top img{width:min(700px,94vw);filter:none;image-rendering:pixelated}
+header{background:#000f;border-bottom:3px solid #fff;padding:13px 5%;box-shadow:0 5px 0 #000}
+.logo{font-family:"Courier New",monospace;color:#fff;text-shadow:none;letter-spacing:2px}
+nav{font-family:"Courier New",monospace}
+nav a{color:#fff;text-transform:uppercase}
+nav a:hover{color:#ffff00;text-shadow:none}
+.hero{min-height:390px;background:#0009;border-bottom:3px solid #fff}
+.hero:before{display:none}
+.eyebrow{color:#ffff00;font-family:"Courier New",monospace;font-weight:bold;letter-spacing:3px}
+h1{font-family:"Courier New",monospace;color:#fff;text-shadow:4px 4px 0 #555;letter-spacing:2px}
+.hero p,.sub,.card p,.game-help{font-family:"Courier New",monospace;color:#ddd}
+.btn{border:3px solid #fff;border-radius:0;background:#000;color:#ffff00;font-family:"Courier New",monospace;box-shadow:none;text-transform:uppercase;letter-spacing:1px}
+.btn:hover{background:#fff;color:#000}
+section{scroll-margin-top:75px}
+.section-title{font-family:"Courier New",monospace;color:#ffff00;text-shadow:none;letter-spacing:2px;text-transform:uppercase}
+.cards{gap:14px}
+.card{background:#050505eF;border:3px solid #fff;border-radius:0;box-shadow:5px 5px 0 #000;padding:18px}
+.card h3{font-family:"Courier New",monospace;color:#fff;text-transform:uppercase}
+.card p{line-height:1.6}
+.avatar{filter:none;text-shadow:3px 3px 0 #555}
+.pixel{font-family:"Courier New",monospace;color:#ffff00;letter-spacing:1px}
+.darkband{background:#000b;border-top:3px solid #fff;border-bottom:3px solid #fff}
+.game-wrap{background:#000;border:4px solid #fff;border-radius:0;box-shadow:none}
+.game-top{font-family:"Courier New",monospace;color:#ffff00}
+canvas{background:#000;border:2px solid #fff;border-radius:0;image-rendering:pixelated}
+footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier New",monospace}
+@media(max-width:600px){.brand-top{padding:18px 8px}header{border-bottom-width:2px}.hero{min-height:340px}}
+
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">✦ THE DARK WORLD ✦</div>
+  <div class="logo">★ DELTARUNE ★</div>
   <nav>
     <a href="#characters">CHARACTERS</a>
     <a href="#chapters">CHAPTERS</a>
@@ -58,7 +93,7 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
 <main>
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">A FAN-MADE DELTARUNE WEBSITE</div>
+      <div class="eyebrow">★ A FAN-MADE DELTARUNE WORLD ★</div>
       <h1>WELCOME TO THE<br>DARK WORLD</h1>
       <p>A little corner for the heroes, strange places, secrets, and battles of DELTARUNE.</p>
       <a class="btn" href="#game">ENTER THE BATTLE</a>
@@ -66,7 +101,7 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
   </section>
 
   <section id="characters">
-    <h2 class="section-title">✦ THE HEROES ✦</h2>
+    <h2 class="section-title">★ THE HEROES ★</h2>
     <p class="sub">The ones who step into the Dark World</p>
     <div class="cards">
       <article class="card"><div class="avatar">♟️</div><div class="pixel">THE HUMAN</div><h3>Kris</h3><p>The quiet human at the center of the adventure.</p></article>
@@ -78,7 +113,7 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
   </section>
 
   <section class="darkband" id="chapters">
-    <h2 class="section-title">✦ ADVENTURE LOG ✦</h2>
+    <h2 class="section-title">★ ADVENTURE LOG ★</h2>
     <p class="sub">Explore the chapters</p>
     <div class="cards">
       <article class="card chapter"><strong>CHAPTER 1</strong><span>THE BEGINNING</span></article>
@@ -88,7 +123,7 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
   </section>
 
   <section id="gallery">
-    <h2 class="section-title">✦ VICTORY GALLERY ✦</h2>
+    <h2 class="section-title">★ VICTORY GALLERY ★</h2>
     <p class="sub">Fan-made character panels — add your own artwork whenever you want!</p>
     <div class="cards">
       <article class="card"><div class="avatar">★</div><h3>Kris</h3><p>Victory pose slot</p></article>
@@ -100,7 +135,7 @@ footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px sol
   </section>
 
   <section class="darkband" id="game">
-    <h2 class="section-title">✦ SOUL SURVIVOR ✦</h2>
+    <h2 class="section-title">★ SOUL SURVIVOR ★</h2>
     <p class="sub">Face the Roaring Knight. Survive 45 seconds of spear rain, explosive SOUL bombs, cross-slashes, and spiraling magic!</p>
     <div class="game-wrap">
       <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 45</span><span id="score">DODGES: 0</span></div>
