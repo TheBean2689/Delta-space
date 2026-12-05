@@ -81,6 +81,22 @@ footer{background:#000;border-top:3px solid #fff;color:#aaa;font-family:"Courier
 /* Character GIF sprites */
 .avatar{height:145px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .avatar img{max-width:100%;max-height:135px;width:auto;height:auto;object-fit:contain;image-rendering:pixelated;display:block}
+
+/* Pixel dialogue font inspired by DELTARUNE's 8-Bit Operator lettering */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+:root{--game-font:'Silkscreen','Courier New',monospace}
+body,button,input,textarea,select{font-family:var(--game-font)!important}
+.logo,nav,.eyebrow,h1,h2,h3,.section-title,.pixel,.btn,.game-top,.game-help,#message,footer,
+.hero p,.sub,.card p,.chapter strong,.chapter span{font-family:var(--game-font)!important}
+body{letter-spacing:0;font-size:14px}
+nav{font-size:11px}
+.hero p,.sub,.card p,.game-help{font-size:12px;line-height:1.8}
+h1{line-height:1.45}
+.section-title{font-size:22px;line-height:1.6}
+.card h3{font-size:17px}
+.btn{font-size:11px;line-height:1.8}
+#message{font-size:11px;line-height:1.8}
+
 </style>
 </head>
 <body>
