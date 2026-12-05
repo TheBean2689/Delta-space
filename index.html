@@ -192,7 +192,7 @@ h1{line-height:1.45}
  let bullets=[],effects=[],hp=3,time=45,dodges=0,running=false,last=0,pattern=0,patternTimer=0,phase=1,attackName='THE KNIGHT APPROACHES',shake=0,raf=0,invuln=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
- function reset(){const wrap=document.querySelector('.game-wrap');wrap.classList.remove('titan-shaking','titan-destroyed');wrap.querySelectorAll('.titan-crash,.titan-hand-slam,.pippins-after').forEach(el=>el.remove());document.querySelectorAll('body > .titan-hand-slam,body > .pippins-after,body > .titan-box-shard').forEach(el=>el.remove());cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
+ function reset(){const wrap=document.querySelector('.game-wrap');cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
  function end(win){
   running=false;
   if(win){
