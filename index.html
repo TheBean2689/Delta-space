@@ -104,91 +104,12 @@ h1{line-height:1.45}
 
 
 
-/* Wandering Titan sprites */
-.titan-roamer{position:fixed;z-index:4;width:clamp(76px,10vw,132px);height:auto;max-height:170px;object-fit:contain;image-rendering:pixelated;pointer-events:none;user-select:none;filter:drop-shadow(0 0 7px #9b7cff);will-change:transform}
-
-/* Titan hand crush + Pippins aftermath — uncropped hand, clean single Pippins sprite */
-.game-wrap{position:relative;overflow:visible;transform-origin:center bottom}
-.game-wrap.titan-shaking{animation:titanShake .09s linear 8}
-.titan-hand-slam{position:fixed;z-index:10002;width:min(82vw,520px);height:min(82vw,520px);max-width:520px;max-height:520px;left:50%;top:50%;object-fit:contain;object-position:center;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 0 18px #fff);transform:translate(-50%,-150vh) rotate(-8deg);animation:handSlam 1.05s cubic-bezier(.18,.78,.22,1) forwards}
-.pippins-after{position:fixed;z-index:10003;width:112px;height:auto;max-width:none;max-height:none;left:50%;top:50%;transform:translate(-50%,-50%) scale(.2);object-fit:contain;object-position:center;clip-path:inset(0 8% 0 8%);image-rendering:pixelated;opacity:0;pointer-events:none;animation:pippinsAppear .55s .12s steps(5,end) forwards}
-.titan-box-shard{position:fixed;z-index:10000;background:linear-gradient(145deg,#171024,#030208 70%);border:3px solid #fff;box-shadow:0 0 10px #a855f7;pointer-events:none;animation:shardFall 1.25s cubic-bezier(.45,.02,.8,.5) forwards}
-@keyframes handSlam{0%{transform:translate(-50%,-150vh) rotate(-9deg) scale(.8)}65%{transform:translate(-50%,-50%) rotate(3deg) scale(1.08)}82%{transform:translate(-50%,-48%) rotate(-2deg) scale(1.02)}100%{transform:translate(-50%,-50%) rotate(0) scale(1)}}
-@keyframes titanShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-10px,4px)}50%{transform:translate(10px,-3px)}75%{transform:translate(-6px,2px)}}
-@keyframes shardFall{0%{transform:translate(0,0) rotate(0);opacity:1}18%{transform:translate(calc(var(--dx)*.35),-24px) rotate(calc(var(--rot)*.25));opacity:1}100%{transform:translate(var(--dx),var(--fall)) rotate(var(--rot));opacity:1}}
-@keyframes pippinsAppear{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 </style>
 </head>
 <body>
-<audio id="siteMusic" src="68-GUARDIAN-DELTARUNE-Chapter-34-Soundtrack-Toby-Fox-2160.mp4" autoplay preload="auto" loop></audio>
+<audio id="siteMusic" src="68-GUARDIAN-DELTARUNE-Chapter-34-Soundtrack-Toby-Fox-2160.mp4" muted preload="none" loop></audio>
 
-<script>
-(() => {
-  const sprite = 'PC%20_%20Computer%20-%20Deltarune%20-%20The%20Titan%20%26%20Spawn%20-%20Titan%20Spawn%20Idle.gif';
-  const titans = [];
-  const maxTitans = 3;
-  function spawnTitan() {
-    if (titans.length >= maxTitans) return;
-    const img = document.createElement('img');
-    img.className = 'titan-roamer';
-    img.src = sprite;
-    img.alt = '';
-    img.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(img);
-    const w = Math.min(132, Math.max(76, innerWidth * .10));
-    const h = Math.min(170, w * 1.25);
-    const fromLeft = Math.random() < .5;
-    titans.push({
-      el: img,
-      x: fromLeft ? -w : innerWidth + w,
-      y: 90 + Math.random() * Math.max(30, innerHeight - h - 120),
-      vx: (fromLeft ? 1 : -1) * (22 + Math.random() * 25),
-      vy: (Math.random() - .5) * 14,
-      w, h,
-      wobble: Math.random() * Math.PI * 2
-    });
-  }
-  let previous = 0;
-  function roam(now) {
-    const dt = Math.min((now - (previous || now)) / 1000, .04);
-    previous = now;
-    const maxY = Math.max(70, innerHeight - 180);
-    for (const t of titans) {
-      t.x += t.vx * dt;
-      t.y += t.vy * dt;
-      t.wobble += dt * 2;
-      if (t.y < 65 || t.y > maxY) t.vy *= -1;
-      if (t.x > innerWidth - t.w - 8) t.vx = -Math.abs(t.vx);
-      if (t.x < 8) t.vx = Math.abs(t.vx);
-      t.el.style.left = t.x + 'px';
-      t.el.style.top = (t.y + Math.sin(t.wobble) * 3) + 'px';
-      t.el.style.transform = t.vx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-    }
-    requestAnimationFrame(roam);
-  }
-  spawnTitan();
-  setInterval(spawnTitan, 8500);
-  requestAnimationFrame(roam);
-})();
-</script>
-
-<script>
-(() => {
-  const audio = document.getElementById('siteMusic');
-  let started = false;
-  function startMusic() {
-    if (started) return;
-    started = true;
-    audio.play().catch(() => { started = false; });
-    document.removeEventListener('click', startMusic);
-    document.removeEventListener('keydown', startMusic);
-    document.removeEventListener('touchstart', startMusic);
-  }
-  document.addEventListener('click', startMusic);
-  document.addEventListener('keydown', startMusic);
-  document.addEventListener('touchstart', startMusic, {passive:true});
-})();
-</script>
+<div class="brand-top"><img src="deltarune%20logo.jpeg" alt="DELTARUNE logo"></div>
 <header>
   <div class="logo">★ DELTARUNE ★</div>
   <nav>
@@ -274,46 +195,11 @@ h1{line-height:1.45}
  function reset(){const wrap=document.querySelector('.game-wrap');wrap.classList.remove('titan-shaking','titan-destroyed');wrap.querySelectorAll('.titan-crash,.titan-hand-slam,.pippins-after').forEach(el=>el.remove());document.querySelectorAll('body > .titan-hand-slam,body > .pippins-after,body > .titan-box-shard').forEach(el=>el.remove());cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
  function end(win){
   running=false;
-  if(win){msg.textContent='YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!';return;}
-  msg.textContent='THE TITAN IS REACHING IN...';
-  const wrap=document.querySelector('.game-wrap');
-  wrap.classList.add('titan-shaking');
-  const hand=document.createElement('img');
-  hand.className='titan-hand-slam';
-  hand.src='titan-hand.gif';
-  hand.alt='The Titan hand';
-  document.body.appendChild(hand);
-  hand.addEventListener('animationend',()=>{
-   const rect=wrap.getBoundingClientRect();
-   wrap.classList.remove('titan-shaking');
-   wrap.classList.add('titan-destroyed');
-   const cols=4,rows=3;
-   for(let row=0;row<rows;row++){
-    for(let col=0;col<cols;col++){
-     const piece=document.createElement('div');
-     piece.className='titan-box-shard';
-     const width=rect.width/cols,height=rect.height/rows;
-     piece.style.left=(rect.left+col*width)+'px';
-     piece.style.top=(rect.top+row*height)+'px';
-     piece.style.width=(width+2)+'px';
-     piece.style.height=(height+2)+'px';
-     piece.style.clipPath=['polygon(0 0,100% 8%,82% 100%,12% 82%)','polygon(12% 0,100% 0,88% 82%,0 100%)','polygon(0 12%,88% 0,100% 100%,15% 86%)'][((row*cols+col)%3)];
-     piece.style.setProperty('--dx',((Math.random()-.5)*300)+'px');
-     piece.style.setProperty('--rot',((Math.random()-.5)*110)+'deg');
-     piece.style.setProperty('--fall',Math.max(80,innerHeight-(rect.top+row*height+height))+'px');
-     piece.style.animationDelay=(Math.random()*.16)+'s';
-     document.body.appendChild(piece);
-     piece.addEventListener('animationend',()=>piece.remove(),{once:true});
-    }
-   }
-   hand.remove();
-   const pip=document.createElement('img');
-   pip.className='pippins-after';
-   pip.src='pippins.png';
-   pip.alt='Pippins';
-   document.body.appendChild(pip);
-   msg.textContent='THE TITAN SMASHED THE BATTLE BOX TO PIECES... PIPPINS? Press START / RESTART to rebuild it.';
-  },{once:true});
+  if(win){
+   msg.textContent='YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!';
+   return;
+  }
+  msg.textContent='BATTAT IS HERE! The battle box is still intact. Press START / RESTART to try again.';
  }
  function burst(x,y,count=10,speed=100,colour='#ff8b45'){for(let i=0;i<count;i++){let a=Math.PI*2*i/count;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.55,max:.55,c:colour})}}
  function hit(){if(invuln>0||!running)return;hp--;invuln=1.05;shake=9;burst(player.x,player.y,12,120,'#ff334f');hud();if(hp<=0)end(false)}
