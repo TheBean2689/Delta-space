@@ -39,6 +39,15 @@ section{padding:55px max(6%,calc((100% - 1050px)/2))}
 .game-wrap{max-width:720px;margin:auto;background:#08050e;border:2px solid #a855f7;border-radius:12px;padding:14px;box-shadow:0 0 30px #7e22ce55}
 .game-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:bold 13px Arial,sans-serif;color:#e6c5ff;margin:0 4px 10px}
 canvas{display:block;width:100%;height:auto;background:#10091a;border:1px solid #573477;border-radius:6px;touch-action:none}
+  .pippin-scene{display:none;position:relative;height:190px;margin-top:10px;overflow:hidden;background:#050505;border:2px solid #fff;cursor:default}
+  .pippin-scene.show{display:block}
+  .pippin-box{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:72px;height:62px;border:4px solid #fff;background:#171717;box-shadow:inset 0 0 0 4px #555;cursor:pointer;color:#fff;font:10px "Courier New",monospace;z-index:2}
+  .pippin-box:before{content:"";position:absolute;left:0;right:0;top:20px;border-top:4px solid #fff}
+  .pippin-box:after{content:"";position:absolute;top:0;bottom:0;left:32px;border-left:4px solid #fff}
+  .pippin-box span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:#171717;padding:2px}
+  .battat-sprite{position:absolute;width:82px;height:82px;object-fit:contain;image-rendering:pixelated;left:calc(50% - 145px);bottom:20px;animation:battatKickWalk 2.3s steps(1,end) forwards;z-index:1}
+  @keyframes battatKickWalk{0%,20%{transform:translateX(0)}30%{transform:translateX(42px) rotate(-8deg)}38%{transform:translateX(42px) rotate(8deg)}48%{transform:translateX(42px) rotate(0)}100%{transform:translateX(132px)}}
+  .pippin-prompt{text-align:center;color:#ffff00;font:11px "Courier New",monospace;margin:8px 0 0}
 .game-help{text-align:center;color:#cbb9dd;font:13px/1.6 Arial,sans-serif}
 #startBtn{display:block;margin:14px auto 0;cursor:pointer}
 footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px solid #39234d;color:#9684aa;font:12px Arial,sans-serif}
@@ -171,6 +180,11 @@ h1{line-height:1.45}
     <div class="game-wrap">
       <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 45</span><span id="score">DODGES: 0</span></div>
       <canvas id="arena" width="640" height="390" aria-label="SOUL dodging game"></canvas>
+      <div class="pippin-scene" id="pippinScene" aria-label="Battat the green Pippin kicks the box">
+        <img class="battat-sprite" src="pippins.png" alt="Battat, the green Pippin">
+        <button class="pippin-box" id="pippinBox" aria-label="Click the box to respawn"><span>CLICK</span></button>
+        <p class="pippin-prompt">BATTAT KICKED THE BOX! CLICK IT TO RESPAWN.</p>
+      </div>
       <p class="game-help">Move with ← → ↑ ↓ or W A S D. On phones/tablets, drag your SOUL with your finger. Survive the attack patterns!</p>
       <button class="btn" id="startBtn">START / RESTART</button>
       <p class="game-help" id="message">Press START when you're ready.</p>
@@ -184,7 +198,7 @@ h1{line-height:1.45}
 <script>
 (() => {
  const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
- const hpEl=document.getElementById('hp'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),msg=document.getElementById('message'),btn=document.getElementById('startBtn');
+ const hpEl=document.getElementById('hp'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),msg=document.getElementById('message'),btn=document.getElementById('startBtn'),pippinScene=document.getElementById('pippinScene'),pippinBox=document.getElementById('pippinBox');
  const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:8,speed:4.6};
  const bossImage=new Image();bossImage.src='Eram.png';
  let bossCanvas=null;
@@ -192,14 +206,14 @@ h1{line-height:1.45}
  let bullets=[],effects=[],hp=3,time=45,dodges=0,running=false,last=0,pattern=0,patternTimer=0,phase=1,attackName='THE KNIGHT APPROACHES',shake=0,raf=0,invuln=0;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
- function reset(){const wrap=document.querySelector('.game-wrap');cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
+ function reset(){pippinScene.classList.remove('show');const sprite=pippinScene.querySelector('.battat-sprite');sprite.style.animation='none';void sprite.offsetWidth;sprite.style.animation='';cancelAnimationFrame(raf);bullets=[];effects=[];hp=3;time=45;dodges=0;invuln=0;pattern=0;patternTimer=0;phase=1;attackName='THE KNIGHT APPROACHES';shake=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='THE ROARING KNIGHT — SURVIVE 45 SECONDS';hud();raf=requestAnimationFrame(loop)}
  function end(win){
   running=false;
   if(win){
    msg.textContent='YOU SURVIVED THE ROARING KNIGHT! ✦ The SOUL is safe!';
    return;
   }
-  msg.textContent='BATTAT IS HERE! The battle box is still intact. Press START / RESTART to try again.';
+  msg.textContent='BATTAT IS HERE!';pippinScene.classList.add('show');
  }
  function burst(x,y,count=10,speed=100,colour='#ff8b45'){for(let i=0;i<count;i++){let a=Math.PI*2*i/count;effects.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:.55,max:.55,c:colour})}}
  function hit(){if(invuln>0||!running)return;hp--;invuln=1.05;shake=9;burst(player.x,player.y,12,120,'#ff334f');hud();if(hp<=0)end(false)}
@@ -254,7 +268,7 @@ h1{line-height:1.45}
  window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;keys[e.key]=false});
  let dragging=false;function movePointer(e){if(!dragging||!running)return;const r=canvas.getBoundingClientRect();player.x=clamp((e.clientX-r.left)*W/r.width,20,W-20);player.y=clamp((e.clientY-r.top)*H/r.height,20,H-20)}
  canvas.addEventListener('pointerdown',e=>{dragging=true;canvas.setPointerCapture(e.pointerId);movePointer(e)});canvas.addEventListener('pointermove',movePointer);canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
- btn.addEventListener('click',reset);draw();hud();
+ btn.addEventListener('click',reset);pippinBox.addEventListener('click',reset);draw();hud();
 })();
 </script>
 </body>
