@@ -1,278 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Dark World Archives</title>
-
+<title>THE DARK WORLD | DELTARUNE FAN SITE</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #090510;
-  color: white;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
-}
-
-header {
-  padding: 22px;
-  text-align: center;
-  background: #120820;
-  border-bottom: 1px solid #923cff;
-  box-shadow: 0 0 25px #7626c9;
-}
-
-header h2 {
-  color: #d6a5ff;
-  letter-spacing: 4px;
-  font-size: 17px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  padding: 18px;
-}
-
-nav a {
-  color: #d8b5ff;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-nav a:hover {
-  color: white;
-  text-shadow: 0 0 12px #c477ff;
-}
-
-.hero {
-  min-height: 75vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-  background:
-    radial-gradient(ellipse at center, #40166b 0%, #170b2b 45%, #090510 80%);
-}
-
-.fountain {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff, #c77aff 25%, #7526d9 55%, transparent 75%);
-  box-shadow: 0 0 35px #a74dff, 0 0 90px #7825ce;
-  margin-bottom: 40px;
-  animation: pulse 3s infinite alternate;
-}
-
-@keyframes pulse {
-  from { transform: scale(0.9); opacity: 0.7; }
-  to { transform: scale(1.1); opacity: 1; }
-}
-
-h1 {
-  font-size: clamp(35px, 7vw, 65px);
-  color: #e5c5ff;
-  text-shadow: 0 0 25px #a044ff;
-  letter-spacing: 5px;
-}
-
-.hero p {
-  margin: 20px 0 35px;
-  color: #c9b4dd;
-  font-size: 17px;
-}
-
-.button {
-  display: inline-block;
-  padding: 14px 30px;
-  border: 1px solid #bd7aff;
-  color: white;
-  text-decoration: none;
-  background: #341052;
-  box-shadow: 0 0 15px #7626c9;
-  transition: 0.3s;
-}
-
-.button:hover {
-  background: #7626c9;
-  box-shadow: 0 0 30px #bb76ff;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 75px 20px;
-  text-align: center;
-}
-
-section h2 {
-  color: #d7a5ff;
-  margin-bottom: 25px;
-  font-size: 30px;
-}
-
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  max-width: 900px;
-  margin: auto;
-}
-
-.card {
-  width: 230px;
-  padding: 30px 20px;
-  background: #170d25;
-  border: 1px solid #663399;
-  box-shadow: 0 0 15px #381454;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 25px #a044ff;
-}
-
-.card h3 {
-  color: #d9b1ff;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #b8a5c9;
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  background: #120820;
-  color: #9876b5;
-  font-size: 13px;
-  border-top: 1px solid #542779;
-}
+:root{--bg:#090611;--panel:#171024;--purple:#a855f7;--lav:#e4c9ff;--text:#f5edff;--muted:#c4b4d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#291341 0,#10091b 42%,var(--bg) 80%);color:var(--text);font-family:Georgia,serif}
+a{color:var(--lav);text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#090611eF;border-bottom:1px solid #693c8e;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font:bold 19px Georgia;letter-spacing:3px;color:#e6c5ff;text-shadow:0 0 12px #a855f7}
+nav{display:flex;gap:18px;flex-wrap:wrap;font: bold 13px Arial,sans-serif}
+nav a:hover{color:white;text-shadow:0 0 10px #c084fc}
+.hero{min-height:430px;display:grid;place-items:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;background:#8b35d8;filter:blur(100px);opacity:.32}
+.hero-inner{position:relative;max-width:760px}
+.eyebrow{color:#d7a5ff;letter-spacing:5px;font:12px Arial,sans-serif}
+h1{font-size:clamp(38px,8vw,76px);margin:14px 0;text-shadow:0 0 22px #a855f7}
+.hero p{color:var(--muted);font:16px/1.7 Arial,sans-serif}
+.btn{display:inline-block;margin-top:18px;padding:13px 23px;border:1px solid #c084fc;border-radius:6px;background:#351653;color:white;font:bold 13px Arial,sans-serif;letter-spacing:1px;box-shadow:0 0 18px #7e22ce66}
+.btn:hover{background:#592480}
+section{padding:55px max(6%,calc((100% - 1050px)/2))}
+.section-title{text-align:center;font-size:30px;margin:0 0 10px;color:#e6c5ff;text-shadow:0 0 12px #9333ea}
+.sub{text-align:center;color:var(--muted);font:14px Arial,sans-serif;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#211431,#100b18);border:1px solid #593579;border-radius:10px;padding:20px;text-align:center;box-shadow:0 8px 24px #0006}
+.card h3{margin:12px 0 7px;color:#e7ccff}
+.card p{color:var(--muted);font:13px/1.55 Arial,sans-serif}
+.avatar{height:125px;display:grid;place-items:center;font-size:60px;filter:drop-shadow(0 0 12px #a855f7)}
+.pixel{font:bold 12px Arial,sans-serif;letter-spacing:2px;color:#d9b5ff}
+.chapter{min-height:125px;display:flex;flex-direction:column;justify-content:center}
+.chapter strong{font-size:20px;color:#e8d3ff}
+.chapter span{font:12px Arial,sans-serif;color:var(--muted);margin-top:8px}
+.darkband{background:#100a19;border-top:1px solid #39234d;border-bottom:1px solid #39234d}
+.game-wrap{max-width:720px;margin:auto;background:#08050e;border:2px solid #a855f7;border-radius:12px;padding:14px;box-shadow:0 0 30px #7e22ce55}
+.game-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:bold 13px Arial,sans-serif;color:#e6c5ff;margin:0 4px 10px}
+canvas{display:block;width:100%;height:auto;background:#10091a;border:1px solid #573477;border-radius:6px;touch-action:none}
+.game-help{text-align:center;color:#cbb9dd;font:13px/1.6 Arial,sans-serif}
+#startBtn{display:block;margin:14px auto 0;cursor:pointer}
+footer{text-align:center;padding:28px 15px;background:#07040c;border-top:1px solid #39234d;color:#9684aa;font:12px Arial,sans-serif}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center;gap:12px}.hero{min-height:360px}section{padding:42px 18px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h2>✦ THE DARK WORLD ARCHIVES ✦</h2>
+  <div class="logo">✦ THE DARK WORLD ✦</div>
+  <nav>
+    <a href="#characters">CHARACTERS</a>
+    <a href="#chapters">CHAPTERS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#game">PLAY</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">HOME</a>
-  <a href="#characters">CHARACTERS</a>
-  <a href="#chapters">CHAPTERS</a>
-  <a href="#secrets">SECRETS</a>
-</nav>
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A FAN-MADE DELTARUNE WEBSITE</div>
+      <h1>WELCOME TO THE<br>DARK WORLD</h1>
+      <p>A little corner for the heroes, strange places, secrets, and battles of DELTARUNE.</p>
+      <a class="btn" href="#game">ENTER THE BATTLE</a>
+    </div>
+  </section>
 
-<div class="hero" id="home">
-  <div class="fountain"></div>
-  <h1>WELCOME TO THE DARK WORLD</h1>
-  <p>Somewhere between light and darkness, a story awaits...</p>
-  <a href="#characters" class="button">ENTER THE ARCHIVES</a>
-</div>
+  <section id="characters">
+    <h2 class="section-title">✦ THE HEROES ✦</h2>
+    <p class="sub">The ones who step into the Dark World</p>
+    <div class="cards">
+      <article class="card"><div class="avatar">♟️</div><div class="pixel">THE HUMAN</div><h3>Kris</h3><p>The quiet human at the center of the adventure.</p></article>
+      <article class="card"><div class="avatar">⚔️</div><div class="pixel">THE MONSTER</div><h3>Susie</h3><p>A tough teammate with a surprisingly big heart.</p></article>
+      <article class="card"><div class="avatar">♛</div><div class="pixel">THE PRINCE</div><h3>Ralsei</h3><p>A kind prince who wants to bring light to the Dark World.</p></article>
+      <article class="card"><div class="avatar">❄️</div><div class="pixel">THE ICE WIZARD</div><h3>Noelle</h3><p>A classmate pulled into an adventure much bigger than expected.</p></article>
+      <article class="card"><div class="avatar">🐦</div><div class="pixel">THE BLUE BIRD</div><h3>Berdly</h3><p>A self-proclaimed genius with plenty to prove.</p></article>
+    </div>
+  </section>
 
-<section id="characters">
-  <h2>✦ THE CHARACTERS ✦</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>KRIS</h3>
-      <p>The human at the center of the prophecy.</p>
+  <section class="darkband" id="chapters">
+    <h2 class="section-title">✦ ADVENTURE LOG ✦</h2>
+    <p class="sub">Explore the chapters</p>
+    <div class="cards">
+      <article class="card chapter"><strong>CHAPTER 1</strong><span>THE BEGINNING</span></article>
+      <article class="card chapter"><strong>CHAPTER 2</strong><span>A CYBER'S WORLD</span></article>
+      <article class="card chapter"><strong>MORE TO COME</strong><span>THE STORY CONTINUES...</span></article>
     </div>
-    <div class="card">
-      <h3>SUSIE</h3>
-      <p>A powerful fighter with a big personality.</p>
-    </div>
-    <div class="card">
-      <h3>RALSEI</h3>
-      <p>The prince of the Dark World.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="chapters">
-  <h2>✦ THE CHAPTERS ✦</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>CHAPTER 1</h3>
-      <p>The Beginning</p>
+  <section id="gallery">
+    <h2 class="section-title">✦ VICTORY GALLERY ✦</h2>
+    <p class="sub">Fan-made character panels — add your own artwork whenever you want!</p>
+    <div class="cards">
+      <article class="card"><div class="avatar">★</div><h3>Kris</h3><p>Victory pose slot</p></article>
+      <article class="card"><div class="avatar">✦</div><h3>Susie</h3><p>Victory pose slot</p></article>
+      <article class="card"><div class="avatar">♡</div><h3>Ralsei</h3><p>Victory pose slot</p></article>
+      <article class="card"><div class="avatar">❄</div><h3>Noelle</h3><p>Victory pose slot</p></article>
+      <article class="card"><div class="avatar">🐦</div><h3>Berdly</h3><p>Victory pose slot</p></article>
     </div>
-    <div class="card">
-      <h3>CHAPTER 2</h3>
-      <p>A Cyber World Adventure</p>
-    </div>
-    <div class="card">
-      <h3>CHAPTER 3+</h3>
-      <p>More mysteries await...</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="secrets">
-  <h2>✦ SOMETHING IS HIDING ✦</h2>
-  <p style="color:#c9b4dd;">
-    Not everything in this world is what it seems...
-  </p>
-</section>
-
-<footer>
-  A FAN-MADE DELTARUNE WEBSITE • NOT AFFILIATED WITH TOBY FOX
-</footer>
-<section id="victory">
-  <h2>✦ VICTORY GALLERY ✦</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>KRIS</h3>
-      <p>Victory Pose</p>
+  <section class="darkband" id="game">
+    <h2 class="section-title">✦ SOUL SURVIVOR ✦</h2>
+    <p class="sub">Dodge the incoming magic. Keep your SOUL safe for 30 seconds!</p>
+    <div class="game-wrap">
+      <div class="game-top"><span id="hp">HP: ♥ ♥ ♥</span><span id="time">TIME: 30</span><span id="score">DODGES: 0</span></div>
+      <canvas id="arena" width="640" height="390" aria-label="SOUL dodging game"></canvas>
+      <p class="game-help">Move with ← → ↑ ↓ or W A S D. On a touchscreen, drag your finger inside the game.</p>
+      <button class="btn" id="startBtn">START / RESTART</button>
+      <p class="game-help" id="message">Press START when you're ready.</p>
     </div>
-    <div class="card">
-      <h3>SUSIE</h3>
-      <p>Victory Pose</p>
-    </div>
-    <div class="card">
-      <h3>RALSEI</h3>
-      <p>Victory Pose</p>
-    </div><div class="card">
-  <h3>BERDLY</h3>
-  <img
-    src="https://deltarune.wiki/images/..."
-    alt="Berdly battle sprite"
-    style="width:120px; image-rendering:pixelated;"
-  >
-  <p>Number One Student</p>
-</div>
-    <div class="card">
-      <h3>NOELLE</h3>
-      <p>Victory Pose</p>
-    </div>
-  </div>
-</section>
-<section style="text-align:center;padding:40px 15px;background:#10091c;">
-  <h2 style="color:#d7a5ff;">✦ PLAY SOUL SURVIVOR ✦</h2>
-  <p style="color:#c9b4dd;">Enter the battle. Protect your SOUL.</p>
+  </section>
+</main>
+<footer>FAN-MADE PROJECT • DELTARUNE IS THE PROPERTY OF ITS RESPECTIVE CREATOR • NOT AN OFFICIAL WEBSITE</footer>
 
-  <iframe
-    src="soul-game.html"
-    width="100%"
-    height="570"
-    title="SOUL SURVIVOR"
-    style="max-width:700px;border:2px solid #a34cff;border-radius:12px;"
-    allowfullscreen>
-  </iframe>
-</section>
-
+<script>
+(() => {
+ const canvas=document.getElementById('arena'),ctx=canvas.getContext('2d');
+ const hpEl=document.getElementById('hp'),timeEl=document.getElementById('time'),scoreEl=document.getElementById('score'),msg=document.getElementById('message'),btn=document.getElementById('startBtn');
+ const W=canvas.width,H=canvas.height,keys={},player={x:W/2,y:H-55,r:9,speed:4.2};
+ let bullets=[],hp=3,time=30,dodges=0,running=false,last=0,spawn=0,raf=0,invuln=0;
+ function hud(){hpEl.textContent='HP: '+('♥ '.repeat(hp))+('♡ '.repeat(3-hp));timeEl.textContent='TIME: '+Math.ceil(time);scoreEl.textContent='DODGES: '+dodges}
+ function reset(){cancelAnimationFrame(raf);bullets=[];hp=3;time=30;dodges=0;spawn=0;invuln=0;player.x=W/2;player.y=H-55;running=true;last=0;msg.textContent='DODGE!';hud();raf=requestAnimationFrame(loop)}
+ function end(win){running=false;msg.textContent=win?'YOU SURVIVED! ✦ The SOUL is safe!':'GAME OVER — Try again!';}
+ function hit(){if(invuln>0)return;hp--;invuln=0.9;hud();if(hp<=0)end(false)}
+ function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#10091a';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#28143c';ctx.lineWidth=1;for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  ctx.strokeStyle='#70429a';ctx.strokeRect(8,8,W-16,H-16);
+  bullets.forEach(b=>{ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.PI/4);ctx.fillStyle='#c084fc';ctx.shadowColor='#c084fc';ctx.shadowBlur=13;ctx.fillRect(-b.r,-b.r,b.r*2,b.r*2);ctx.restore()});
+  if(hp>0){ctx.save();ctx.globalAlpha=invuln>0&&Math.floor(invuln*12)%2===0?.35:1;ctx.fillStyle='#ff334f';ctx.shadowColor='#ff1744';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(player.x,player.y-10);ctx.lineTo(player.x+9,player.y);ctx.lineTo(player.x,player.y+10);ctx.lineTo(player.x-9,player.y);ctx.closePath();ctx.fill();ctx.restore()}
+ }
+ function loop(ts){if(!running)return;if(!last)last=ts;let dt=Math.min((ts-last)/1000,.04);last=ts;time-=dt;invuln=Math.max(0,invuln-dt);
+  let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let len=Math.hypot(dx,dy)||1;player.x=Math.max(22,Math.min(W-22,player.x+dx/len*player.speed*60*dt));player.y=Math.max(22,Math.min(H-22,player.y+dy/len*player.speed*60*dt));
+  spawn-=dt;if(spawn<=0){let x=30+Math.random()*(W-60);bullets.push({x,y:-12,r:7,v:125+Math.random()*90,drift:(Math.random()-.5)*35});spawn=.32+Math.random()*.28}
+  bullets.forEach(b=>{b.y+=b.v*dt;b.x+=b.drift*dt;if(Math.hypot(b.x-player.x,b.y-player.y)<b.r+8){b.y=H+50;hit()}});let before=bullets.length;bullets=bullets.filter(b=>b.y<H+20);dodges+=before-bullets.length;
+  if(time<=0){time=0;hud();draw();end(true);return}hud();draw();raf=requestAnimationFrame(loop)
+ }
+ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true});
+ window.addEventListener('keyup',e=>keys[e.key]=false);
+ let dragging=false;function movePointer(e){if(!dragging||!running)return;const r=canvas.getBoundingClientRect();player.x=(e.clientX-r.left)*W/r.width;player.y=(e.clientY-r.top)*H/r.height;player.x=Math.max(20,Math.min(W-20,player.x));player.y=Math.max(20,Math.min(H-20,player.y))}
+ canvas.addEventListener('pointerdown',e=>{dragging=true;canvas.setPointerCapture(e.pointerId);movePointer(e)});canvas.addEventListener('pointermove',movePointer);canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+ btn.addEventListener('click',reset);draw();hud();
+})();
+</script>
 </body>
 </html>
